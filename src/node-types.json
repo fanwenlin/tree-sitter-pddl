@@ -1,0 +1,1725 @@
+[
+  {
+    "type": "action_definition",
+    "named": true,
+    "fields": {
+      "clause": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "dash",
+            "named": true
+          },
+          {
+            "type": "duration_clause",
+            "named": true
+          },
+          {
+            "type": "effect_clause",
+            "named": true
+          },
+          {
+            "type": "keyword",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parameters_clause",
+            "named": true
+          },
+          {
+            "type": "precondition_clause",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":action",
+            "named": false
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "action_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "constants_section",
+    "named": true,
+    "fields": {
+      "entry": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "constant_name",
+            "named": true
+          },
+          {
+            "type": "typed_name_group",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":constants",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "define",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "action_definition",
+            "named": true
+          },
+          {
+            "type": "constants_section",
+            "named": true
+          },
+          {
+            "type": "dash",
+            "named": true
+          },
+          {
+            "type": "define",
+            "named": true
+          },
+          {
+            "type": "derived_definition",
+            "named": true
+          },
+          {
+            "type": "domain_reference_section",
+            "named": true
+          },
+          {
+            "type": "duration_clause",
+            "named": true
+          },
+          {
+            "type": "durative_action_definition",
+            "named": true
+          },
+          {
+            "type": "effect_clause",
+            "named": true
+          },
+          {
+            "type": "functions_section",
+            "named": true
+          },
+          {
+            "type": "goal_section",
+            "named": true
+          },
+          {
+            "type": "init_section",
+            "named": true
+          },
+          {
+            "type": "keyword",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "objects_section",
+            "named": true
+          },
+          {
+            "type": "parameters_clause",
+            "named": true
+          },
+          {
+            "type": "precondition_clause",
+            "named": true
+          },
+          {
+            "type": "predicates_section",
+            "named": true
+          },
+          {
+            "type": "requirements_section",
+            "named": true
+          },
+          {
+            "type": "types_section",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "header": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "domain_header",
+            "named": true
+          },
+          {
+            "type": "problem_header",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "define",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "derived_definition",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "action_definition",
+            "named": true
+          },
+          {
+            "type": "constants_section",
+            "named": true
+          },
+          {
+            "type": "dash",
+            "named": true
+          },
+          {
+            "type": "define",
+            "named": true
+          },
+          {
+            "type": "derived_definition",
+            "named": true
+          },
+          {
+            "type": "domain_reference_section",
+            "named": true
+          },
+          {
+            "type": "duration_clause",
+            "named": true
+          },
+          {
+            "type": "durative_action_definition",
+            "named": true
+          },
+          {
+            "type": "effect_clause",
+            "named": true
+          },
+          {
+            "type": "functions_section",
+            "named": true
+          },
+          {
+            "type": "goal_section",
+            "named": true
+          },
+          {
+            "type": "init_section",
+            "named": true
+          },
+          {
+            "type": "keyword",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "objects_section",
+            "named": true
+          },
+          {
+            "type": "parameters_clause",
+            "named": true
+          },
+          {
+            "type": "precondition_clause",
+            "named": true
+          },
+          {
+            "type": "predicates_section",
+            "named": true
+          },
+          {
+            "type": "requirements_section",
+            "named": true
+          },
+          {
+            "type": "types_section",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":derived",
+            "named": false
+          }
+        ]
+      },
+      "signature": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "predicate_definition",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "domain_header",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "domain_reference_section",
+    "named": true,
+    "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":domain",
+            "named": false
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "domain_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "duration_clause",
+    "named": true,
+    "fields": {
+      "duration": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "action_definition",
+            "named": true
+          },
+          {
+            "type": "constants_section",
+            "named": true
+          },
+          {
+            "type": "dash",
+            "named": true
+          },
+          {
+            "type": "define",
+            "named": true
+          },
+          {
+            "type": "derived_definition",
+            "named": true
+          },
+          {
+            "type": "domain_reference_section",
+            "named": true
+          },
+          {
+            "type": "duration_clause",
+            "named": true
+          },
+          {
+            "type": "durative_action_definition",
+            "named": true
+          },
+          {
+            "type": "effect_clause",
+            "named": true
+          },
+          {
+            "type": "functions_section",
+            "named": true
+          },
+          {
+            "type": "goal_section",
+            "named": true
+          },
+          {
+            "type": "init_section",
+            "named": true
+          },
+          {
+            "type": "keyword",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "objects_section",
+            "named": true
+          },
+          {
+            "type": "parameters_clause",
+            "named": true
+          },
+          {
+            "type": "precondition_clause",
+            "named": true
+          },
+          {
+            "type": "predicates_section",
+            "named": true
+          },
+          {
+            "type": "requirements_section",
+            "named": true
+          },
+          {
+            "type": "types_section",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":duration",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "durative_action_definition",
+    "named": true,
+    "fields": {
+      "clause": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "dash",
+            "named": true
+          },
+          {
+            "type": "duration_clause",
+            "named": true
+          },
+          {
+            "type": "effect_clause",
+            "named": true
+          },
+          {
+            "type": "keyword",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parameters_clause",
+            "named": true
+          },
+          {
+            "type": "precondition_clause",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":durative-action",
+            "named": false
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "action_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "effect_clause",
+    "named": true,
+    "fields": {
+      "effect": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "action_definition",
+            "named": true
+          },
+          {
+            "type": "constants_section",
+            "named": true
+          },
+          {
+            "type": "dash",
+            "named": true
+          },
+          {
+            "type": "define",
+            "named": true
+          },
+          {
+            "type": "derived_definition",
+            "named": true
+          },
+          {
+            "type": "domain_reference_section",
+            "named": true
+          },
+          {
+            "type": "duration_clause",
+            "named": true
+          },
+          {
+            "type": "durative_action_definition",
+            "named": true
+          },
+          {
+            "type": "effect_clause",
+            "named": true
+          },
+          {
+            "type": "functions_section",
+            "named": true
+          },
+          {
+            "type": "goal_section",
+            "named": true
+          },
+          {
+            "type": "init_section",
+            "named": true
+          },
+          {
+            "type": "keyword",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "objects_section",
+            "named": true
+          },
+          {
+            "type": "parameters_clause",
+            "named": true
+          },
+          {
+            "type": "precondition_clause",
+            "named": true
+          },
+          {
+            "type": "predicates_section",
+            "named": true
+          },
+          {
+            "type": "requirements_section",
+            "named": true
+          },
+          {
+            "type": "types_section",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":effect",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "function_definition",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "function_name",
+            "named": true
+          }
+        ]
+      },
+      "parameter": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "parameter",
+            "named": true
+          },
+          {
+            "type": "symbol_name",
+            "named": true
+          },
+          {
+            "type": "typed_name_group",
+            "named": true
+          }
+        ]
+      },
+      "return_type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_name",
+            "named": true
+          }
+        ]
+      },
+      "separator": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "dash",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "functions_section",
+    "named": true,
+    "fields": {
+      "function": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "function_definition",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":functions",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "goal_section",
+    "named": true,
+    "fields": {
+      "goal": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "action_definition",
+            "named": true
+          },
+          {
+            "type": "constants_section",
+            "named": true
+          },
+          {
+            "type": "dash",
+            "named": true
+          },
+          {
+            "type": "define",
+            "named": true
+          },
+          {
+            "type": "derived_definition",
+            "named": true
+          },
+          {
+            "type": "domain_reference_section",
+            "named": true
+          },
+          {
+            "type": "duration_clause",
+            "named": true
+          },
+          {
+            "type": "durative_action_definition",
+            "named": true
+          },
+          {
+            "type": "effect_clause",
+            "named": true
+          },
+          {
+            "type": "functions_section",
+            "named": true
+          },
+          {
+            "type": "goal_section",
+            "named": true
+          },
+          {
+            "type": "init_section",
+            "named": true
+          },
+          {
+            "type": "keyword",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "objects_section",
+            "named": true
+          },
+          {
+            "type": "parameters_clause",
+            "named": true
+          },
+          {
+            "type": "precondition_clause",
+            "named": true
+          },
+          {
+            "type": "predicates_section",
+            "named": true
+          },
+          {
+            "type": "requirements_section",
+            "named": true
+          },
+          {
+            "type": "types_section",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":goal",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "init_section",
+    "named": true,
+    "fields": {
+      "entry": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "action_definition",
+            "named": true
+          },
+          {
+            "type": "constants_section",
+            "named": true
+          },
+          {
+            "type": "dash",
+            "named": true
+          },
+          {
+            "type": "define",
+            "named": true
+          },
+          {
+            "type": "derived_definition",
+            "named": true
+          },
+          {
+            "type": "domain_reference_section",
+            "named": true
+          },
+          {
+            "type": "duration_clause",
+            "named": true
+          },
+          {
+            "type": "durative_action_definition",
+            "named": true
+          },
+          {
+            "type": "effect_clause",
+            "named": true
+          },
+          {
+            "type": "functions_section",
+            "named": true
+          },
+          {
+            "type": "goal_section",
+            "named": true
+          },
+          {
+            "type": "init_section",
+            "named": true
+          },
+          {
+            "type": "keyword",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "objects_section",
+            "named": true
+          },
+          {
+            "type": "parameters_clause",
+            "named": true
+          },
+          {
+            "type": "precondition_clause",
+            "named": true
+          },
+          {
+            "type": "predicates_section",
+            "named": true
+          },
+          {
+            "type": "requirements_section",
+            "named": true
+          },
+          {
+            "type": "types_section",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":init",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "action_definition",
+          "named": true
+        },
+        {
+          "type": "constants_section",
+          "named": true
+        },
+        {
+          "type": "dash",
+          "named": true
+        },
+        {
+          "type": "define",
+          "named": true
+        },
+        {
+          "type": "derived_definition",
+          "named": true
+        },
+        {
+          "type": "domain_reference_section",
+          "named": true
+        },
+        {
+          "type": "duration_clause",
+          "named": true
+        },
+        {
+          "type": "durative_action_definition",
+          "named": true
+        },
+        {
+          "type": "effect_clause",
+          "named": true
+        },
+        {
+          "type": "functions_section",
+          "named": true
+        },
+        {
+          "type": "goal_section",
+          "named": true
+        },
+        {
+          "type": "init_section",
+          "named": true
+        },
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "list",
+          "named": true
+        },
+        {
+          "type": "name",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "objects_section",
+          "named": true
+        },
+        {
+          "type": "parameters_clause",
+          "named": true
+        },
+        {
+          "type": "precondition_clause",
+          "named": true
+        },
+        {
+          "type": "predicates_section",
+          "named": true
+        },
+        {
+          "type": "requirements_section",
+          "named": true
+        },
+        {
+          "type": "types_section",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "objects_section",
+    "named": true,
+    "fields": {
+      "entry": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          },
+          {
+            "type": "typed_name_group",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":objects",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "parameter_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "parameter",
+          "named": true
+        },
+        {
+          "type": "symbol_name",
+          "named": true
+        },
+        {
+          "type": "typed_name_group",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "parameters_clause",
+    "named": true,
+    "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":parameters",
+            "named": false
+          }
+        ]
+      },
+      "parameters": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parameter_list",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "precondition_clause",
+    "named": true,
+    "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":precondition",
+            "named": false
+          }
+        ]
+      },
+      "precondition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "action_definition",
+            "named": true
+          },
+          {
+            "type": "constants_section",
+            "named": true
+          },
+          {
+            "type": "dash",
+            "named": true
+          },
+          {
+            "type": "define",
+            "named": true
+          },
+          {
+            "type": "derived_definition",
+            "named": true
+          },
+          {
+            "type": "domain_reference_section",
+            "named": true
+          },
+          {
+            "type": "duration_clause",
+            "named": true
+          },
+          {
+            "type": "durative_action_definition",
+            "named": true
+          },
+          {
+            "type": "effect_clause",
+            "named": true
+          },
+          {
+            "type": "functions_section",
+            "named": true
+          },
+          {
+            "type": "goal_section",
+            "named": true
+          },
+          {
+            "type": "init_section",
+            "named": true
+          },
+          {
+            "type": "keyword",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "objects_section",
+            "named": true
+          },
+          {
+            "type": "parameters_clause",
+            "named": true
+          },
+          {
+            "type": "precondition_clause",
+            "named": true
+          },
+          {
+            "type": "predicates_section",
+            "named": true
+          },
+          {
+            "type": "requirements_section",
+            "named": true
+          },
+          {
+            "type": "types_section",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "predicate_definition",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "predicate_name",
+            "named": true
+          }
+        ]
+      },
+      "parameter": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "parameter",
+            "named": true
+          },
+          {
+            "type": "symbol_name",
+            "named": true
+          },
+          {
+            "type": "typed_name_group",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "predicates_section",
+    "named": true,
+    "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":predicates",
+            "named": false
+          }
+        ]
+      },
+      "predicate": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "predicate_definition",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "problem_header",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "requirements_section",
+    "named": true,
+    "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":requirements",
+            "named": false
+          }
+        ]
+      },
+      "requirement": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "keyword",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "source_file",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "action_definition",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "constants_section",
+          "named": true
+        },
+        {
+          "type": "dash",
+          "named": true
+        },
+        {
+          "type": "define",
+          "named": true
+        },
+        {
+          "type": "derived_definition",
+          "named": true
+        },
+        {
+          "type": "domain_reference_section",
+          "named": true
+        },
+        {
+          "type": "duration_clause",
+          "named": true
+        },
+        {
+          "type": "durative_action_definition",
+          "named": true
+        },
+        {
+          "type": "effect_clause",
+          "named": true
+        },
+        {
+          "type": "functions_section",
+          "named": true
+        },
+        {
+          "type": "goal_section",
+          "named": true
+        },
+        {
+          "type": "init_section",
+          "named": true
+        },
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "list",
+          "named": true
+        },
+        {
+          "type": "name",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "objects_section",
+          "named": true
+        },
+        {
+          "type": "parameters_clause",
+          "named": true
+        },
+        {
+          "type": "precondition_clause",
+          "named": true
+        },
+        {
+          "type": "predicates_section",
+          "named": true
+        },
+        {
+          "type": "requirements_section",
+          "named": true
+        },
+        {
+          "type": "types_section",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "typed_name_group",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "parameter",
+            "named": true
+          },
+          {
+            "type": "symbol_name",
+            "named": true
+          }
+        ]
+      },
+      "separator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "dash",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "types_section",
+    "named": true,
+    "fields": {
+      "entry": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "symbol_name",
+            "named": true
+          },
+          {
+            "type": "typed_name_group",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":types",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "(",
+    "named": false
+  },
+  {
+    "type": ")",
+    "named": false
+  },
+  {
+    "type": ":action",
+    "named": false
+  },
+  {
+    "type": ":constants",
+    "named": false
+  },
+  {
+    "type": ":derived",
+    "named": false
+  },
+  {
+    "type": ":domain",
+    "named": false
+  },
+  {
+    "type": ":duration",
+    "named": false
+  },
+  {
+    "type": ":durative-action",
+    "named": false
+  },
+  {
+    "type": ":effect",
+    "named": false
+  },
+  {
+    "type": ":functions",
+    "named": false
+  },
+  {
+    "type": ":goal",
+    "named": false
+  },
+  {
+    "type": ":init",
+    "named": false
+  },
+  {
+    "type": ":objects",
+    "named": false
+  },
+  {
+    "type": ":parameters",
+    "named": false
+  },
+  {
+    "type": ":precondition",
+    "named": false
+  },
+  {
+    "type": ":predicates",
+    "named": false
+  },
+  {
+    "type": ":requirements",
+    "named": false
+  },
+  {
+    "type": ":types",
+    "named": false
+  },
+  {
+    "type": "action_name",
+    "named": true
+  },
+  {
+    "type": "comment",
+    "named": true
+  },
+  {
+    "type": "constant_name",
+    "named": true
+  },
+  {
+    "type": "dash",
+    "named": true
+  },
+  {
+    "type": "define",
+    "named": false
+  },
+  {
+    "type": "domain",
+    "named": false
+  },
+  {
+    "type": "domain_name",
+    "named": true
+  },
+  {
+    "type": "function_name",
+    "named": true
+  },
+  {
+    "type": "keyword",
+    "named": true
+  },
+  {
+    "type": "name",
+    "named": true
+  },
+  {
+    "type": "number",
+    "named": true
+  },
+  {
+    "type": "object_name",
+    "named": true
+  },
+  {
+    "type": "parameter",
+    "named": true
+  },
+  {
+    "type": "predicate_name",
+    "named": true
+  },
+  {
+    "type": "problem",
+    "named": false
+  },
+  {
+    "type": "symbol_name",
+    "named": true
+  },
+  {
+    "type": "type_name",
+    "named": true
+  },
+  {
+    "type": "variable",
+    "named": true
+  }
+]

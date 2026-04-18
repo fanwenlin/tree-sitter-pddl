@@ -1,0 +1,37 @@
+{
+  "grammars": [
+    {
+      "name": "pddl",
+      "camelcase": "Pddl",
+      "scope": "source.pddl",
+      "path": ".",
+      "file-types": [
+        "pddl"
+      ],
+      "highlights": [
+        "queries/highlights.scm"
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "PDDL grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "fanwenlin"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/fanwenlin/tree-sitter-pddl"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": false
+  }
+}

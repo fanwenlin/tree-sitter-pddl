@@ -1,0 +1,52 @@
+===================
+Problem definition
+===================
+
+(define (problem blocks-4-0)
+  (:domain blocks)
+  (:objects a b c d - block)
+  (:init
+    (ontable a)
+    (clear c)
+    (handempty))
+  (:goal
+    (and
+      (on a b)
+      (on b c))))
+
+---
+
+(source_file
+  (define
+    (problem_header
+      (name))
+    (domain_reference_section
+      (domain_name))
+    (objects_section
+      (typed_name_group
+        (symbol_name)
+        (symbol_name)
+        (symbol_name)
+        (symbol_name)
+        (dash)
+        (type_name)))
+    (init_section
+      (list
+        (name)
+        (name))
+      (list
+        (name)
+        (name))
+      (list
+        (name)))
+    (goal_section
+      (list
+        (name)
+        (list
+          (name)
+          (name)
+          (name))
+        (list
+          (name)
+          (name)
+          (name))))))

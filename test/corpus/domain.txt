@@ -1,0 +1,147 @@
+==================
+Domain definition
+==================
+
+(define (domain agricola)
+  (:requirements :typing :action-costs :negative-preconditions)
+  (:types
+    actiontag goods stage round worker improvement roundclass phaseclass roundparts resource room num - object
+    buildtag animaltag vegtag gentag - actiontag
+    animal vegetable - goods)
+  (:constants
+    num0 - num
+    noworker - worker)
+  (:predicates
+    (NEXT_STAGE ?s1 ?s2 - stage)
+    (current_stage ?s - stage))
+  (:functions
+    (total-cost) - number
+    (group_worker_cost ?w - worker) - number)
+  (:action take_food
+    :parameters (?w1 ?w2 ?wmax - worker ?r - round ?i1 ?i2 - num)
+    :precondition
+      (and
+        (available_action act_labor)
+        (current_worker ?w1))
+    :effect
+      (and
+        (not (available_action act_labor))
+        (increase (total-cost) (group_worker_cost ?wmax)))))
+
+---
+
+(source_file
+  (define
+    (domain_header
+      (name))
+    (requirements_section
+      (keyword)
+      (keyword)
+      (keyword))
+    (types_section
+      (typed_name_group
+        (symbol_name)
+        (symbol_name)
+        (symbol_name)
+        (symbol_name)
+        (symbol_name)
+        (symbol_name)
+        (symbol_name)
+        (symbol_name)
+        (symbol_name)
+        (symbol_name)
+        (symbol_name)
+        (symbol_name)
+        (dash)
+        (type_name))
+      (typed_name_group
+        (symbol_name)
+        (symbol_name)
+        (symbol_name)
+        (symbol_name)
+        (dash)
+        (type_name))
+      (typed_name_group
+        (symbol_name)
+        (symbol_name)
+        (dash)
+        (type_name)))
+    (constants_section
+      (typed_name_group
+        (symbol_name)
+        (dash)
+        (type_name))
+      (typed_name_group
+        (symbol_name)
+        (dash)
+        (type_name)))
+    (predicates_section
+      (predicate_definition
+        (predicate_name)
+        (typed_name_group
+          (parameter)
+          (parameter)
+          (dash)
+          (type_name)))
+      (predicate_definition
+        (predicate_name)
+        (typed_name_group
+          (parameter)
+          (dash)
+          (type_name))))
+    (functions_section
+      (function_definition
+        (function_name)
+        (dash)
+        (type_name))
+      (function_definition
+        (function_name)
+        (typed_name_group
+          (parameter)
+          (dash)
+          (type_name))
+        (dash)
+        (type_name)))
+    (action_definition
+      (action_name)
+      (parameters_clause
+        (parameter_list
+          (typed_name_group
+            (parameter)
+            (parameter)
+            (parameter)
+            (dash)
+            (type_name))
+          (typed_name_group
+            (parameter)
+            (dash)
+            (type_name))
+          (typed_name_group
+            (parameter)
+            (parameter)
+            (dash)
+            (type_name))))
+      (precondition_clause
+        (list
+          (name)
+          (list
+            (name)
+            (name))
+          (list
+            (name)
+            (variable))))
+      (effect_clause
+        (list
+          (name)
+          (list
+            (name)
+            (list
+              (name)
+              (name)))
+          (list
+            (name)
+            (list
+              (name))
+            (list
+              (name)
+              (variable))))))))
