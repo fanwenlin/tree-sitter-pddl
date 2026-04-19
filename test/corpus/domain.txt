@@ -122,26 +122,29 @@ Domain definition
             (dash)
             (type_name))))
       (precondition_clause
-        (list
-          (name)
-          (list
-            (name)
-            (name))
-          (list
-            (name)
-            (variable))))
+        (goal_expression
+          (goal_and_expression
+            (goal_expression
+              (atomic_formula
+                (predicate_name)
+                (symbol_name)))
+            (goal_expression
+              (atomic_formula
+                (predicate_name)
+                (parameter))))))
       (effect_clause
-        (list
-          (name)
-          (list
-            (name)
-            (list
-              (name)
-              (name)))
-          (list
-            (name)
-            (list
-              (name))
-            (list
-              (name)
-              (variable))))))))
+        (effect_expression
+          (effect_and_expression
+            (effect_expression
+              (negated_atomic_formula
+                (atomic_formula
+                  (predicate_name)
+                  (symbol_name))))
+            (effect_expression
+              (assign_effect
+                (function_call
+                  (function_name))
+                (arithmetic_expression
+                  (function_call
+                    (function_name)
+                    (parameter)))))))))))

@@ -13,6 +13,14 @@ module.exports = grammar({
     [$.objects_section, $.typed_name_group],
     [$.parameter_list, $.typed_name_group],
     [$.predicate_definition, $.typed_name_group],
+    [$.goal_expression, $.effect_expression],
+    [$.goal_expression, $.effect_expression, $._definition],
+    [$.goal_and_expression, $.effect_and_expression],
+    [$.goal_expression, $.negated_atomic_formula],
+    [$._definition, $.atomic_formula],
+    [$._definition, $.function_call],
+    [$._definition, $.precondition_clause],
+    [$._definition, $.effect_clause],
   ],
 
   rules: {
@@ -39,6 +47,8 @@ module.exports = grammar({
         $.precondition_clause,
         $.effect_clause,
         $.duration_clause,
+        $.goal_expression,
+        $.effect_expression,
         $.list,
         $.keyword,
         $.variable,
@@ -112,7 +122,7 @@ module.exports = grammar({
       seq(
         "(",
         field("keyword", ":goal"),
-        field("goal", $._definition),
+        field("goal", choice($.empty_list, $.goal_expression)),
         ")",
       ),
 
@@ -203,13 +213,13 @@ module.exports = grammar({
     precondition_clause: ($) =>
       seq(
         field("keyword", ":precondition"),
-        field("precondition", $._definition),
+        field("precondition", choice($.empty_list, $.goal_expression)),
       ),
 
     effect_clause: ($) =>
       seq(
         field("keyword", ":effect"),
-        field("effect", $._definition),
+        field("effect", choice($.empty_list, $.effect_expression)),
       ),
 
     duration_clause: ($) =>
@@ -245,6 +255,158 @@ module.exports = grammar({
         repeat1(field("name", choice(alias($.name, $.symbol_name), alias($.variable, $.parameter)))),
         field("separator", $.dash),
         field("type", alias($.name, $.type_name)),
+      ),
+
+    empty_list: () => seq("(", ")"),
+
+    goal_expression: ($) =>
+      choice(
+        $.atomic_formula,
+        $.goal_and_expression,
+        $.goal_or_expression,
+        $.goal_not_expression,
+        $.imply_expression,
+        $.exists_expression,
+        $.forall_goal_expression,
+        $.comparison_expression,
+      ),
+
+    effect_expression: ($) =>
+      choice(
+        $.atomic_formula,
+        $.effect_and_expression,
+        $.negated_atomic_formula,
+        $.forall_effect_expression,
+        $.when_expression,
+        $.assign_effect,
+      ),
+
+    goal_and_expression: ($) =>
+      seq(
+        "(",
+        field("operator", "and"),
+        repeat(field("argument", $.goal_expression)),
+        ")",
+      ),
+
+    effect_and_expression: ($) =>
+      seq(
+        "(",
+        field("operator", "and"),
+        repeat(field("argument", $.effect_expression)),
+        ")",
+      ),
+
+    goal_or_expression: ($) =>
+      seq(
+        "(",
+        field("operator", "or"),
+        repeat1(field("argument", $.goal_expression)),
+        ")",
+      ),
+
+    goal_not_expression: ($) =>
+      seq(
+        "(",
+        field("operator", "not"),
+        field("argument", $.goal_expression),
+        ")",
+      ),
+
+    negated_atomic_formula: ($) =>
+      seq(
+        "(",
+        field("operator", "not"),
+        field("argument", $.atomic_formula),
+        ")",
+      ),
+
+    imply_expression: ($) =>
+      seq(
+        "(",
+        field("operator", "imply"),
+        field("left", $.goal_expression),
+        field("right", $.goal_expression),
+        ")",
+      ),
+
+    exists_expression: ($) =>
+      seq(
+        "(",
+        field("operator", "exists"),
+        field("parameters", $.parameter_list),
+        field("body", $.goal_expression),
+        ")",
+      ),
+
+    forall_goal_expression: ($) =>
+      seq(
+        "(",
+        field("operator", "forall"),
+        field("parameters", $.parameter_list),
+        field("body", $.goal_expression),
+        ")",
+      ),
+
+    forall_effect_expression: ($) =>
+      seq(
+        "(",
+        field("operator", "forall"),
+        field("parameters", $.parameter_list),
+        field("body", $.effect_expression),
+        ")",
+      ),
+
+    when_expression: ($) =>
+      seq(
+        "(",
+        field("operator", "when"),
+        field("condition", $.goal_expression),
+        field("effect", $.effect_expression),
+        ")",
+      ),
+
+    comparison_expression: ($) =>
+      seq(
+        "(",
+        field("operator", choice(">", "<", "=", ">=", "<=")),
+        field("left", $.arithmetic_expression),
+        field("right", $.arithmetic_expression),
+        ")",
+      ),
+
+    assign_effect: ($) =>
+      seq(
+        "(",
+        field("operator", choice("assign", "increase", "decrease", "scale-up", "scale-down")),
+        field("target", $.function_call),
+        field("value", $.arithmetic_expression),
+        ")",
+      ),
+
+    arithmetic_expression: ($) =>
+      choice(
+        $.number,
+        $.variable,
+        $.function_call,
+        $.name,
+        $.list,
+      ),
+
+    atomic_formula: ($) =>
+      seq(
+        "(",
+        field("name", alias($.name, $.predicate_name)),
+        repeat(field("argument", choice(alias($.name, $.symbol_name), alias($.variable, $.parameter), $.number))),
+        ")",
+      ),
+
+    function_call: ($) =>
+      seq(
+        "(",
+        field("name", alias($.name, $.function_name)),
+        repeat(field("argument", choice(alias($.name, $.symbol_name), alias($.variable, $.parameter), $.number))),
+        ")",
       ),
 
     list: ($) =>

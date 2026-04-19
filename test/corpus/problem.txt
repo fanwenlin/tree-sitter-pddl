@@ -31,22 +31,27 @@ Problem definition
         (dash)
         (type_name)))
     (init_section
-      (list
-        (name)
-        (name))
-      (list
-        (name)
-        (name))
-      (list
-        (name)))
+      (goal_expression
+        (atomic_formula
+          (predicate_name)
+          (symbol_name)))
+      (goal_expression
+        (atomic_formula
+          (predicate_name)
+          (symbol_name)))
+      (goal_expression
+        (atomic_formula
+          (predicate_name))))
     (goal_section
-      (list
-        (name)
-        (list
-          (name)
-          (name)
-          (name))
-        (list
-          (name)
-          (name)
-          (name))))))
+      (goal_expression
+        (goal_and_expression
+          (goal_expression
+            (atomic_formula
+              (predicate_name)
+              (symbol_name)
+              (symbol_name)))
+          (goal_expression
+            (atomic_formula
+              (predicate_name)
+              (symbol_name)
+              (symbol_name))))))))
