@@ -1,0 +1,224 @@
+========================
+Advanced PDDL constructs
+========================
+
+(define (domain travel)
+  (:requirements :typing :durative-actions :fluents :constraints :preferences)
+  (:types truck plane - vehicle depot hub - location)
+  (:predicates
+    (at ?x - (either truck plane) ?l - location)
+    (ready))
+  (:functions
+    (fuel ?v - vehicle) - number)
+  (:constraints
+    (and
+      (always (ready))
+      (sometime (at t1 depot))))
+  (:durative-action move
+    :parameters (?v - vehicle ?from ?to - location)
+    :duration (and (>= ?duration 1) (<= ?duration 10))
+    :condition
+      (and
+        (at start (at ?v ?from))
+        (over all (ready)))
+    :effect
+      (and
+        (at start (not (at ?v ?from)))
+        (at end (at ?v ?to))
+        (decrease (fuel ?v) 1))))
+
+(define (problem travel-1)
+  (:domain travel)
+  (:objects t1 - truck depot hub - location)
+  (:init
+    (ready)
+    (= (fuel t1) 5)
+    (at 2 (ready)))
+  (:goal (at t1 hub))
+  (:constraints
+    (preference stay-ready (always (ready))))
+  (:metric minimize (+ total-time (is-violated stay-ready))))
+
+---
+
+(source_file
+  (define
+    (domain_header
+      (name))
+    (requirements_section
+      (keyword)
+      (keyword)
+      (keyword)
+      (keyword)
+      (keyword))
+    (types_section
+      (typed_name_group
+        (symbol_name)
+        (symbol_name)
+        (dash)
+        (type_name))
+      (typed_name_group
+        (symbol_name)
+        (symbol_name)
+        (dash)
+        (type_name)))
+    (predicates_section
+      (predicate_definition
+        (predicate_name)
+        (typed_name_group
+          (parameter)
+          (dash)
+          (either_type
+            (type_name)
+            (type_name)))
+        (typed_name_group
+          (parameter)
+          (dash)
+          (type_name)))
+      (predicate_definition
+        (predicate_name)))
+    (functions_section
+      (function_definition
+        (function_name)
+        (typed_name_group
+          (parameter)
+          (dash)
+          (type_name))
+        (dash)
+        (type_name)))
+    (constraints_section
+      (constraint_expression
+        (constraint_and_expression
+          (constraint_expression
+            (always_constraint
+              (goal_expression
+                (atomic_formula
+                  (predicate_name)))))
+          (constraint_expression
+            (sometime_constraint
+              (goal_expression
+                (atomic_formula
+                  (predicate_name)
+                  (symbol_name)
+                  (symbol_name))))))))
+    (durative_action_definition
+      (action_name)
+      (parameters_clause
+        (parameter_list
+          (typed_name_group
+            (parameter)
+            (dash)
+            (type_name))
+          (typed_name_group
+            (parameter)
+            (parameter)
+            (dash)
+            (type_name))))
+      (duration_clause
+        (duration_constraint
+          (duration_and_expression
+            (simple_duration_constraint
+              (duration_variable)
+              (arithmetic_expression
+                (number)))
+            (simple_duration_constraint
+              (duration_variable)
+              (arithmetic_expression
+                (number))))))
+      (condition_clause
+        (durative_condition_expression
+          (durative_condition_and_expression
+            (durative_condition_expression
+              (timed_goal_expression
+                (time_specifier)
+                (goal_expression
+                  (atomic_formula
+                    (predicate_name)
+                    (parameter)
+                    (parameter)))))
+            (durative_condition_expression
+              (over_all_expression
+                (goal_expression
+                  (atomic_formula
+                    (predicate_name))))))))
+      (effect_clause
+        (effect_expression
+          (effect_and_expression
+            (effect_expression
+              (timed_effect_expression
+                (time_specifier)
+                (effect_expression
+                  (negated_atomic_formula
+                    (atomic_formula
+                      (predicate_name)
+                      (parameter)
+                      (parameter))))))
+            (effect_expression
+              (timed_effect_expression
+                (time_specifier)
+                (effect_expression
+                  (atomic_formula
+                    (predicate_name)
+                    (parameter)
+                    (parameter)))))
+            (effect_expression
+              (assign_effect
+                (function_call
+                  (function_name)
+                  (parameter))
+                (arithmetic_expression
+                  (number)))))))))
+  (define
+    (problem_header
+      (name))
+    (domain_reference_section
+      (domain_name))
+    (objects_section
+      (typed_name_group
+        (symbol_name)
+        (dash)
+        (type_name))
+      (typed_name_group
+        (symbol_name)
+        (symbol_name)
+        (dash)
+        (type_name)))
+    (init_section
+      (goal_expression
+        (atomic_formula
+          (predicate_name)))
+      (init_assignment
+        (function_call
+          (function_name)
+          (symbol_name))
+        (arithmetic_expression
+          (number)))
+      (timed_initial_literal
+        (number)
+        (goal_expression
+          (atomic_formula
+            (predicate_name)))))
+    (goal_section
+      (goal_expression
+        (atomic_formula
+          (predicate_name)
+          (symbol_name)
+          (symbol_name))))
+    (constraints_section
+      (constraint_expression
+        (preference_constraint
+          (name)
+          (constraint_expression
+            (always_constraint
+              (goal_expression
+                (atomic_formula
+                  (predicate_name))))))))
+    (metric_section
+      (optimization)
+      (metric_expression
+        (metric_operation
+          (metric_expression
+            (total_time))
+          (metric_expression
+            (violated_preference
+              (name))))))))

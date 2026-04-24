@@ -1,0 +1,158 @@
+====================================
+Durative numeric effect expressions
+====================================
+
+(define (domain transport)
+  (:requirements :typing :durative-actions :fluents :conditional-effects)
+  (:types vehicle location)
+  (:predicates
+    (ready)
+    (at ?v - vehicle ?l - location))
+  (:functions
+    (fuel ?v - vehicle) - number
+    (distance ?from ?to - location) - number)
+  (:durative-action drive
+    :parameters (?v - vehicle ?from ?to - location)
+    :duration (at start (= ?duration (distance ?from ?to)))
+    :condition (forall (?x - vehicle) (at start (ready)))
+    :effect
+      (and
+        (forall (?x - vehicle) (at end (ready)))
+        (when
+          (at start (ready))
+          (at end (decrease (fuel ?v) (- (distance ?from ?to)))))
+        (increase (fuel ?v) (* ?duration 0.5)))))
+
+---
+
+(source_file
+  (define
+    (domain_header
+      (name))
+    (requirements_section
+      (keyword)
+      (keyword)
+      (keyword)
+      (keyword))
+    (types_section
+      (symbol_name)
+      (symbol_name))
+    (predicates_section
+      (predicate_definition
+        (predicate_name))
+      (predicate_definition
+        (predicate_name)
+        (typed_name_group
+          (parameter)
+          (dash)
+          (type_name))
+        (typed_name_group
+          (parameter)
+          (dash)
+          (type_name))))
+    (functions_section
+      (function_definition
+        (function_name)
+        (typed_name_group
+          (parameter)
+          (dash)
+          (type_name))
+        (dash)
+        (type_name))
+      (function_definition
+        (function_name)
+        (typed_name_group
+          (parameter)
+          (parameter)
+          (dash)
+          (type_name))
+        (dash)
+        (type_name)))
+    (durative_action_definition
+      (action_name)
+      (parameters_clause
+        (parameter_list
+          (typed_name_group
+            (parameter)
+            (dash)
+            (type_name))
+          (typed_name_group
+            (parameter)
+            (parameter)
+            (dash)
+            (type_name))))
+      (duration_clause
+        (duration_constraint
+          (timed_duration_constraint
+            (time_specifier)
+            (simple_duration_constraint
+              (duration_variable)
+              (arithmetic_expression
+                (function_call
+                  (function_name)
+                  (parameter)
+                  (parameter)))))))
+      (condition_clause
+        (durative_condition_expression
+          (forall_durative_condition_expression
+            (parameter_list
+              (typed_name_group
+                (parameter)
+                (dash)
+                (type_name)))
+            (durative_condition_expression
+              (timed_goal_expression
+                (time_specifier)
+                (goal_expression
+                  (atomic_formula
+                    (predicate_name))))))))
+      (effect_clause
+        (effect_expression
+          (effect_and_expression
+            (effect_expression
+              (forall_effect_expression
+                (parameter_list
+                  (typed_name_group
+                    (parameter)
+                    (dash)
+                    (type_name)))
+                (effect_expression
+                  (timed_effect_expression
+                    (time_specifier)
+                    (effect_expression
+                      (atomic_formula
+                        (predicate_name)))))))
+            (effect_expression
+              (durative_when_effect
+                (durative_condition_expression
+                  (timed_goal_expression
+                    (time_specifier)
+                    (goal_expression
+                      (atomic_formula
+                        (predicate_name)))))
+                (effect_expression
+                  (timed_effect_expression
+                    (time_specifier)
+                    (effect_expression
+                      (assign_effect
+                        (function_call
+                          (function_name)
+                          (parameter))
+                        (arithmetic_expression
+                          (unary_minus_expression
+                            (arithmetic_expression
+                              (function_call
+                                (function_name)
+                                (parameter)
+                                (parameter)))))))))))
+            (effect_expression
+              (assign_effect
+                (function_call
+                  (function_name)
+                  (parameter))
+                (arithmetic_expression
+                  (arithmetic_operation
+                    (arithmetic_expression
+                      (duration_variable))
+                    (arithmetic_expression
+                      (number))))))))))))
